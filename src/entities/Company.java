@@ -1,0 +1,37 @@
+package entities;
+
+public final class Company extends TaxPayer {
+
+    private Integer numberOfEmployees;
+
+    public Company() {
+        super();
+    }
+
+    public Company(String name, Double annualIncome, Integer numberOfEmployees) {
+        super(name, annualIncome);
+        this.numberOfEmployees = numberOfEmployees;
+    }
+
+    public Integer getNumberOfEmployees() {
+        return numberOfEmployees;
+    }
+    public void setNumberOfEmployees(Integer numberOfEmployees) {
+        this.numberOfEmployees = numberOfEmployees;
+    }
+
+    @Override
+    public Double tax() {
+        if (numberOfEmployees > 10) {
+            return getAnnualIncome() * 0.14;
+        } else {
+            return getAnnualIncome() * 0.16;
+        }
+    }
+
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        sb.append(getName() + ": $ " + String.format("%.2f", tax()));
+        return sb.toString();
+    }
+}
